@@ -14,6 +14,7 @@ Operational, technical, release, and tester documentation for the YoMart API, cu
 - [Customer workflow](docs/workflows/customer.md)
 - [Administrator workflow](docs/workflows/admin.md)
 - [Launch readiness and release gates](docs/launch/readiness.md)
+- [Release completion milestone, 27 November 2026](docs/launch/release-completion-milestone-2026-11-27.md) — latest deployment and launch constraints.
 - [Release completion checkpoint, 27 November 2026](docs/launch/release-completion-checkpoint-2026-11-27.md)
 - [Staging acceptance plan](docs/launch/staging-acceptance.md) — historical template only; do not run against the active production database.
 - [Closed-testing playbook](docs/launch/closed-testing-playbook.md)

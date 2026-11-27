@@ -58,3 +58,43 @@ Follow-up actions: repair mobile formatting using the actual Flutter/Dart format
 - API logs show MongoDB connection succeeded after the earlier CI smoke-check outage: logs on Nov 27 show `Connected to Database` and `Connected to MongoDB` at 14:13, 14:28, 16:47, and 17:04 UTC on several instances. API restart events occurred between these times.
 - Errors on Nov 27 08:14–08:19 UTC show repeated generic `API request failed` from the service, but do not expose a specific database error. The API health failure in CI was on Nov 22; this is not evidence of continuous outage. Live HTTP health was not independently accessible from this tool.
 - Runtime log evidence also includes GET requests to `/products`, `/categories`, and `/events/catalog`, indicating clients were requesting the event endpoint; it does not prove SSE payload correctness or mutation-triggered refresh end-to-end.
+
+## Local synchronization and verification follow-up — 27 November 2026
+
+This section records a later local pass. GitHub and Render responses were intermittent; local commits below are not described as pushed unless a remote SHA is independently confirmed.
+
+### Repository state
+
+| Repository | Local `main` | Last fetched `origin/main` | Current result |
+|---|---|---|---|
+| API | `dc83ccdb8da82883b9034db6897e541379a338b1` | `dc83ccdb8da82883b9034db6897e541379a338b1` | Synchronized and clean. The previously tested inventory-reservation work is in the published ancestry. |
+| Admin | `568ba4315640148214224519f1cda6a86218b5ed` | `df935f102523954efb95e28f4b5ef16a722ae2ed` | One local commit ahead; normal push has not completed. |
+| Storefront | `877bc8ef2a8754f72c89a712e76bea1f1b0246c1` | `877bc8ef2a8754f72c89a712e76bea1f1b0246c1` | Synchronized. The approved homepage image and two pre-existing SSE review files remain untracked and were not committed. |
+| Mobile | `650deab` (Dart formatting and analysis correction) | `8fb428fed0a3d97e0f05bfb7994409de403a9772` | One local commit ahead; normal push has not completed. |
+| Documentation | `e7cf1b7` (merge preserving local checkpoint and remote main) | `83e28b6c990d9390a1d877732895c64799a40deb` | Remote history integrated with a normal merge; local main is two commits ahead and needs publication. |
+
+No branch was force-updated, reset, or cleaned. Admin's original seven local entries were protected by checksum-verified backup and a retained stash before the upstream fast-forward; the unique operational-status UI was restored and committed as `568ba4315640148214224519f1cda6a86218b5ed`. The stash and backup remain available. The local docs checkpoint commit `d8ceea470ae3680392b90350675f97f14a0af5d3` was preserved and merged with remote main commit `83e28b6...`.
+
+### Local verification after synchronization
+
+- API current main: `npm test` completed with 223 passed, 0 failed, 2 optional database-dependent tests skipped. Offline npm audit reported zero vulnerabilities.
+- Admin current main plus the local operational-status commit: 25 tests passed; local and guarded staging builds passed. The staging build retained `noindex`.
+- Storefront current main: 68 tests passed; local guarded build passed. Fresh Chromium screenshots confirmed the dark Shop treatment and headphone homepage artwork; the Shop showed a truthful API-unavailable state because the API could not be reached from the local network.
+- Mobile current main plus local formatting/lint correction: `dart format --output=none --set-exit-if-changed lib test` passed across 110 Dart files; `flutter analyze --no-pub` passed with no issues; `flutter test --no-pub` passed all 43 tests. Ten files changed only by formatter output plus a brace-only lint correction in `lib/core/data/data_provider.dart`. No current signed production AAB was built.
+- Secret scanning of the five publication working trees reported zero Gitleaks findings. No secret values were included in reports.
+
+### Fresh external checks and blockers
+
+- Admin GitHub REST returned remote main `df935f102523954efb95e28f4b5ef16a722ae2ed`; normal Git push then failed before authentication because TCP connection to `github.com:443` was refused. Mobile push's fresh `ls-remote` failed the same way. Saved GitHub CLI credentials report invalid, and device re-authentication previously failed at the network request. Do not treat browser device approval as CLI authentication or claim either commit was published.
+- A later API `/health` request timed out without an HTTP response. The storefront root and admin root were also unavailable on that sample; the privacy URL returned HTTP 200 with `noindex`, confirming it remains a draft. No fresh Render deployment SHA or current API database state was obtained.
+- Campus Wi-Fi evidence from this session showed AP reassociation/roaming and one missed-beacon event; Wi-Fi power saving was already off and sampled traffic was low. No local process was shown to saturate bandwidth. GitHub HTTPS/API and Render connections varied between working and refusal/timeout. This supports intermittent campus network/egress behavior, not a proven application-level cause. No VPN, route, driver, DNS, or system setting was changed.
+- No fresh release AAB is available. A production AAB must wait for the owner's approval and public deployment of the legal URLs, production build inputs, and signing/upload-certificate verification. Previous Maven dependency downloads were refused. Existing old AABs are not current artifacts.
+- Real catalogue/business data, payment setup, payment-proof privacy acceptance, Play Console declarations, and account-specific tester/reviewer inputs remain owner-controlled gates. Keep sales disabled until these are confirmed.
+
+### Next safe actions
+
+1. Restore stable GitHub egress (campus network administrator or a trusted alternate connection) and valid GitHub CLI/Git authentication; never paste credentials into chat. Verify each remote main SHA before pushing local admin `568ba431...`, mobile `650deab`, and docs `e7cf1b7`.
+2. After connectivity returns, fetch all five repositories again before any push. Preserve storefront untracked files and confirm API/web remain aligned.
+3. Rerun the mobile Android release build only after approved legal URL and release configuration are available. Verify the current upload certificate against Play Console, install on a physical device, then prepare the Play testing track.
+4. Recheck live API health/database connectivity and Render deployed commits. Earlier deployment records are not proof of current runtime health.
+5. Publish legal pages only after owner/legal approval. Keep the live `noindex` state until that decision is complete.
