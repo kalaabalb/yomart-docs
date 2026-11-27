@@ -42,3 +42,13 @@ Deployment records confirm these revisions were deployed, but do not alone verif
 
 ## Work discipline
 Treat this as one coordinated milestone. Continue through all actionable work without asking for approval after each item. Push each completed change directly to `main` and verify the remote commit. If a push is blocked, record the precise error and keep going on other actionable tasks.
+
+## GitHub Actions verification added on 2026-11-27
+
+Current main branch CI observations retrieved directly from GitHub Actions:
+- API main CI unit/test job succeeded, but production smoke failed because `/health` returned HTTP 503 with database disconnected. This is a production DB availability incident and needs current health verification / Render logs; do not mislabel it as an API test failure.
+- Mobile CI failed its Dart formatting gate on 3 changed Dart files (`lib/core/data/data_provider.dart`, `lib/services/catalog_event_subscription.dart`, `test/services/catalog_event_subscription_test.dart`); analyze/tests/build steps were skipped because formatting failed. Format with the Flutter SDK, rerun CI, then push.
+- Storefront CI runs for the latest two main commits were cancelled. Latest commit remains deployed; CI needs a successful rerun/verification.
+- Admin CI for current main passed.
+
+Follow-up actions: repair mobile formatting using the actual Flutter/Dart formatter, verify mobile tests and build, diagnose API DB disconnect in production, and rerun storefront CI. Avoid claiming release readiness until evidence is current.
