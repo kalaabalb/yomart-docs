@@ -52,3 +52,9 @@ Current main branch CI observations retrieved directly from GitHub Actions:
 - Admin CI for current main passed.
 
 Follow-up actions: repair mobile formatting using the actual Flutter/Dart formatter, verify mobile tests and build, diagnose API DB disconnect in production, and rerun storefront CI. Avoid claiming release readiness until evidence is current.
+
+## Render runtime log check (2026-11-27)
+
+- API logs show MongoDB connection succeeded after the earlier CI smoke-check outage: logs on Nov 27 show `Connected to Database` and `Connected to MongoDB` at 14:13, 14:28, 16:47, and 17:04 UTC on several instances. API restart events occurred between these times.
+- Errors on Nov 27 08:14–08:19 UTC show repeated generic `API request failed` from the service, but do not expose a specific database error. The API health failure in CI was on Nov 22; this is not evidence of continuous outage. Live HTTP health was not independently accessible from this tool.
+- Runtime log evidence also includes GET requests to `/products`, `/categories`, and `/events/catalog`, indicating clients were requesting the event endpoint; it does not prove SSE payload correctness or mutation-triggered refresh end-to-end.
