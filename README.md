@@ -2,7 +2,7 @@
 
 Operational, technical, release, and tester documentation for the YoMart API, customer storefront, administrator dashboard, and Flutter Android app.
 
-**Snapshot: 12 November 2026.** The API is live in production on the existing MongoDB Atlas Free cluster. [Backend workflow 43233324854](https://github.com/kalaabalb/yomart-api/actions/runs/43233324854) passed the full 253-test suite and live production health/catalogue/checkout-settings/CORS smoke. `YOMART_SALES_ENABLED=false` is explicitly set. The web storefront/admin remain staging/noindex preview builds. Twelve genuine desktop/mobile web screenshots are available from [web screenshot artifact 13951200004](https://github.com/kalaabalb/yomart-web/actions/runs/43229601660). Split-ABI, production-connected, preview-only Android APKs are available from [mobile artifact 13951718520](https://github.com/kalaabalb/yomart-mobile/actions/runs/43234715460). The hosted Android emulator did not boot, so Android screenshots must be captured on a physical device. No signed Play AAB exists yet.
+**Historical snapshot: 12 November 2026.** The API was verified live in production on the existing MongoDB Atlas Free cluster by [backend workflow 43233324854](https://github.com/kalaabalb/yomart-api/actions/runs/43233324854), which passed the full 253-test suite and live production health/catalogue/checkout-settings/CORS smoke. `YOMART_SALES_ENABLED=false` was explicitly set at that time. The web storefront/admin were staging/noindex preview builds. Twelve genuine desktop/mobile web screenshots are available from [web screenshot artifact 13951200004](https://github.com/kalaabalb/yomart-web/actions/runs/43229601660). Split-ABI, production-connected, preview-only Android APKs are available from [mobile artifact 13951718520](https://github.com/kalaabalb/yomart-mobile/actions/runs/43234715460). The hosted Android emulator did not boot, so Android screenshots must be captured on a physical device. No signed Play AAB existed then. See the [27 November release-completion checkpoint](docs/launch/release-completion-checkpoint-2026-11-27.md) for current local test results and the live checks blocked by network egress.
 
 ## Start here
 
@@ -14,6 +14,7 @@ Operational, technical, release, and tester documentation for the YoMart API, cu
 - [Customer workflow](docs/workflows/customer.md)
 - [Administrator workflow](docs/workflows/admin.md)
 - [Launch readiness and release gates](docs/launch/readiness.md)
+- [Release completion checkpoint, 27 November 2026](docs/launch/release-completion-checkpoint-2026-11-27.md)
 - [Staging acceptance plan](docs/launch/staging-acceptance.md) — historical template only; do not run against the active production database.
 - [Closed-testing playbook](docs/launch/closed-testing-playbook.md)
 - [Play Store closed-test listing draft](docs/launch/play-store-listing-preview.md)
