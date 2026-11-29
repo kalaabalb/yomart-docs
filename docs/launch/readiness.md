@@ -1,7 +1,7 @@
 # YoMart launch readiness
 
-**Updated:** 12 November 2026  
-**Disposition:** The API is live in production on the existing Atlas Free cluster. Production health, catalogue redaction, checkout settings and CORS passed live smoke checks. Checkout is deliberately disabled until real catalogue prices and stock are approved. Storefront/admin are deployed preview builds, not public-sales builds. Twelve genuine web screenshots are captured. Split-ABI production-connected, preview-only Android debug APKs are available for sideload acceptance. The hosted Android emulator failed to boot, so no Android emulator screenshots were captured. No signed Play AAB or Play test release exists.
+**Updated:** 29 November 2026
+**Disposition:** The existing Render API and Atlas-backed production runtime remain in use. The latest bounded read-only API check reached healthy production/database-connected status after one timeout. Checkout must remain disabled until real catalogue prices/stock and business terms are approved. No signed Play AAB or Play test release exists. This checklist records the older verified state below and the newer evidence in “Current verification”.
 
 ## Verified state
 
@@ -20,6 +20,16 @@
 | Mobile | App ID com.yomobiles.client, source version 1.0.0+5, target SDK 36. [Split-ABI preview APK artifact 13951718520](https://github.com/kalaabalb/yomart-mobile/actions/runs/43234715460) contains arm32, arm64 and x86_64 debug APKs built with production API, privacy URL and YOMART_PREVIEW_CATALOG=true. | Format, analyze, Flutter tests and APK build passed. APKs are debug-signed for sideload testing, not Play submission. Emulator screenshot sub-job failed because the hosted emulator never reported sys.boot_completed. |
 | Backend | Inventory reservation lifecycle deployed. Latest suite: 253 tests, 251 passed, 0 failed, 2 optional tests skipped. | Automated checks pass; live transactional checkout intentionally disabled. |
 | Docs | Free-tier decision, production cutover runbook, live database audit, catalogue owner-approval CSV and Play listing draft committed. | Updated for production switch and preview-only testing. |
+
+## Current verification — 29 November 2026
+
+- Published GitHub `main` currently matches local `main` for API `dc83ccdb8da82883b9034db6897e541379a338b1`, admin `568ba4315640148214224519f1cda6a86218b5ed`, storefront `877bc8ef2a8754f72c89a712e76bea1f1b0246c1`, mobile `650deab44c47fc5b020393b943e71e601c5f2982`, and docs `8e6f49a12fac4051f79eaeff4262fff61f9e6d4c`. The admin/mobile/docs changes that were previously local-only were pushed normally and each remote ref was checked against the exact SHA.
+- Live `/health`: attempt 1 timed out without an HTTP response; attempt 2 returned HTTP 200 and attempt 3 returned HTTP 200. Safe response fields reported `success=true`, `environment=production`, `database=connected`, version `1.0.4`. Health does not disclose the configured database name; the latest documented Atlas audit identifies `yomart_staging`, but a fresh provider-side connection identity was not independently inspected in this check.
+- Read-only public API: `/products` returned HTTP 200 with 8 records on retry; `/categories` 200/4, `/brands` 200/2, `/collections` 200/2, retailer contacts 200/0, and checkout settings 200 with one configured method. The catalog must still be treated as synthetic/unapproved per the owner approval inventory. No write or order request was sent.
+- `GET /events/catalog` returned HTTP 200 `text/event-stream` and an initial `catalog.resync` event. No catalog mutation was made, so live change-event delivery and deployed revision parity remain unverified. Exact CORS preflight for customer and admin origins returned HTTP 204 with the matching `Access-Control-Allow-Origin` and expected methods/headers.
+- Admin and storefront production-build validation now supports `YOMART_NO_STAGING_API=true` and `YOMART_NO_STAGING_SITE=true` as explicit, production-only assertions when no separate staging deployment exists. If an assertion is absent, its corresponding staging denylist remains mandatory; supplied origins are still strictly validated. Admin tests: 26 passed; storefront tests: 71 passed; API tests: 265 passed, 2 skipped. Flutter format/analyze passed and 43 Flutter tests passed. Offline npm audits for API/admin/storefront found zero vulnerabilities.
+- A local production admin bundle and storefront bundle both built successfully with the current approved Render origins and explicit no-staging assertions. The storefront build now stays `noindex` by default in production; indexing requires the explicit `YOMART_INDEXING_ENABLED=true` opt-in. The generated test artifact remains without a sitemap. There is still no static generation/SSR for route-specific catalog pages, no generated catalog sitemap, and no route-specific canonical metadata. The existing API contains only the documented synthetic catalog, so it must not be snapshotted or included as approved public inventory.
+- No Render dashboard integration was available in this check. The exact live Render deployment commit was not verified. The privacy and account-deletion pages remain noindex legal drafts and are not approved for Play. No current signed production AAB was built; Play Console upload-certificate matching was not checked.
 
 ## Remaining technical and owner-assisted gates
 

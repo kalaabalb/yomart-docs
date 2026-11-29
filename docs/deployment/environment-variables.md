@@ -39,8 +39,10 @@ These values are not secrets and are embedded/validated at build time:
 | `VITE_EXPECTED_SITE_ORIGIN` | Exact site origin expected at runtime. |
 | `YOMART_PRODUCTION_API_ORIGINS` | Staging denylist; comma-separated confirmed production API origins; may be blank only under explicit staging policy. |
 | `YOMART_NO_PRODUCTION_API` | `true` explicitly asserts that no production API exists; incompatible with a nonempty production API list. |
+| `YOMART_NO_STAGING_API`, `YOMART_NO_STAGING_SITE` | Admin/storefront production-only assertions that no separate staging API/site exists. Each permits the corresponding staging-origin list to be unset/empty; supplying a non-empty list with its assertion is rejected. Without the assertion the non-empty strict list is still required. |
+| `YOMART_INDEXING_ENABLED` | Storefront only. `true` opts a production build into indexing; unset/`false` keeps production output noindex. Staging/local builds reject `true`. Do not enable until approved inventory and crawlable route/sitemap generation are ready. |
 | `YOMART_PRODUCTION_SITE_ORIGINS` | Staging denylist of confirmed production site origins; blank/unset currently allowed by staging build. |
-| `YOMART_STAGING_API_ORIGINS`, `YOMART_STAGING_SITE_ORIGINS` | Production-build denylists; both must be verified and nonempty for production builds. |
+| `YOMART_STAGING_API_ORIGINS`, `YOMART_STAGING_SITE_ORIGINS` | Production-build denylists. If no staging environment exists, the matching app build may instead set its production-only `YOMART_NO_STAGING_API=true` and/or `YOMART_NO_STAGING_SITE=true` assertion and leave that list unset/empty. An assertion cannot accompany a non-empty list. Without an assertion, the corresponding denylist remains required and non-empty. Any supplied origins are strictly validated. |
 | `VITE_ALLOW_LOCAL_API` | Development-only local HTTP allowance; never set for a release build. |
 
 Every supplied origin is validated as a bare HTTPS origin (no credentials, path, query, fragment, wildcard, placeholder, loopback/IP). Empty staging denylists do not detect unknown origins; populate them when owner-confirmed origins are known. API and site-origin policies are separate. Production builds remain strict. See the admin and storefront build validators in their public repositories.

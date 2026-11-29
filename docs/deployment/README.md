@@ -10,4 +10,4 @@ These instructions describe repository build configuration. They do not authoriz
 
 ## Current service status
 
-Owner reports the API and admin are deployed at `https://yomart-api.onrender.com` and `https://yomart-admin.onrender.com`. The React customer source is published, but the requested `https://yomart.onrender.com` address is not confirmed as assigned. Confirm the Render dashboard host, deployed commit, build result and environment classification before using any address in a build or CORS list.
+The owner has designated these existing Render origins as the temporary public production addresses: API `https://yomart-api.onrender.com`, admin `https://yomart-admin.onrender.com`, and customer storefront `https://yomart.onrender.com`. No custom domain is planned. A local production build using these origins is not evidence that a corresponding Render deployment is current; verify Render deployment commit and build state separately.
